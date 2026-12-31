@@ -43,6 +43,8 @@ jobs:
       - name: Build JugnuLauncher Debug APK
         run: |
           mkdir -p out
+          sed -i 's/MojoLauncher/JugnuLauncher/g' app_mojo/src/main/res/values-land/styles.xml app_mojo/src/main/res/values-v30/styles.xml app_mojo/src/main/res/values-land-v30/styles.xml
+
           gradle :app_mojo:assembleFullDebug
           mv app_mojo/build/outputs/apk/full/debug/app_mojo-full-debug.apk out/JugnuLauncher-debug-full.apk
 
