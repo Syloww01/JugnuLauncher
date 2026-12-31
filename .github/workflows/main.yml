@@ -13,11 +13,10 @@ jobs:
 
       - name: Fetch required submodules
         run: |
+          git clone --depth 1 --branch justicia-h2 --recurse-submodules --shallow-submodules https://github.com/MojoLauncher/MojoLauncher.git /tmp/upstream
           rm -rf glfw mojoexec sdl NoBlocklist
-          git clone --depth 1 https://github.com/MojoLauncher/glfw.git glfw
-          git clone --depth 1 https://github.com/MojoLauncher/mojoexec.git mojoexec
-          git clone --depth 1 https://github.com/MojoLauncher/MojoSDL.git sdl
-          git clone --depth 1 https://github.com/MojoLauncher/NoBlocklist.git NoBlocklist
+          cp -r /tmp/upstream/glfw /tmp/upstream/mojoexec /tmp/upstream/sdl /tmp/upstream/NoBlocklist .
+          rm -rf /tmp/upstream
 
       - name: Get LTW
         uses: dawidd6/action-download-artifact@v6
@@ -44,7 +43,6 @@ jobs:
         run: |
           mkdir -p out
           sed -i 's/MojoLauncher/JugnuLauncher/g' app_mojo/src/main/res/values-land/styles.xml app_mojo/src/main/res/values-v30/styles.xml app_mojo/src/main/res/values-land-v30/styles.xml
-
           gradle :app_mojo:assembleFullDebug
           mv app_mojo/build/outputs/apk/full/debug/app_mojo-full-debug.apk out/JugnuLauncher-debug-full.apk
 
