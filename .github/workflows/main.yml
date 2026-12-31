@@ -17,6 +17,10 @@ jobs:
           rm -rf glfw mojoexec sdl NoBlocklist
           cp -r /tmp/upstream/glfw /tmp/upstream/mojoexec /tmp/upstream/sdl /tmp/upstream/NoBlocklist .
           rm -rf /tmp/upstream
+          rm -rf app_mojo/src/main/jni/glfw app_mojo/src/main/jni/mojoexec app_mojo/src/main/jni/sdl
+          ln -s ../../../../glfw app_mojo/src/main/jni/glfw
+          ln -s ../../../../mojoexec app_mojo/src/main/jni/mojoexec
+          ln -s ../../../../sdl app_mojo/src/main/jni/sdl
 
       - name: Get LTW
         uses: dawidd6/action-download-artifact@v6
